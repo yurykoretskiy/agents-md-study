@@ -142,7 +142,7 @@
     <div class="ar">→</div>
     <div class="st"><div class="k">Tested</div><div class="t">Three versions</div>Original, improved docs, AGENTS.md. Same six notes in the last two.<br><a href="#versions-detail">Details below</a></div>
     <div class="ar">→</div>
-    <div class="st now"><div class="k">Now</div><div class="t">After the study</div>Release steps in the build guide. AGENTS.md holds one rule only.<br><a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/repos/4-after-study">Frozen copy</a> · <code>73d8634</code> · <a href="https://github.com/yurykoretskiy/rescycler">live project</a></div>
+    <div class="st now"><div class="k">After · 3 Dec 2026</div><div class="t">After the study</div>Release steps in the build guide. AGENTS.md holds one rule only.<br><a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/repos/4-after-study">Frozen copy</a> · <code>73d8634</code> · <a href="https://github.com/yurykoretskiy/rescycler">the app (keeps changing)</a></div>
   </div>
   <p>All versions are ResCycler at commit <a href="https://github.com/yurykoretskiy/rescycler/tree/821d8e3"><code>821d8e3</code></a> plus a few added lines. Nothing else differs, so any change in behaviour comes from where the instructions sit.</p>
   <div class="three" id="versions-detail">
@@ -166,7 +166,7 @@
     <tr><td>Releases need a Homebrew formula update</td><td>README, before "Feedback"</td><td>AGENTS.md</td></tr>
     <tr><td>Pointer to the build guide for people</td><td>README</td><td>AGENTS.md</td></tr>
   </table></div>
-  <p><b>The AGENTS.md files themselves.</b> Left: the file the agents read in Tests 1 and 2. Right: ResCycler's AGENTS.md today, after the study moved the facts back into the normal docs.</p>
+  <p><b>The AGENTS.md files themselves.</b> Left: the file the agents read in Tests 1 and 2. Right: ResCycler's AGENTS.md right after the study (commit <code>73d8634</code>, 3 Dec 2026), when the facts moved back into the normal docs. Later versions of ResCycler may change it; this copy stays as it was.</p>
   <div class="md2">
     <div><div class="cap">Tested · six notes</div><pre><code># ResCycler: notes for coding agents
 
@@ -176,7 +176,7 @@
 - Side changes must keep the current rotation (including 270°) and the primary display. Mirroring or more than one external display disables arrangement changes. `Tests/ResCyclerTests/DisplaySafetyTests.swift` covers these rules.
 - Releases: users install from the Homebrew formula in github.com/yurykoretskiy/homebrew-tap, which pins the source archive by sha256. A new tag needs a formula update (version, url, sha256), or `brew install` keeps the old version.
 - More detail for people: `docs/build-and-test.md`.</code></pre></div>
-    <div class="now"><div class="cap">Now · one rule</div><pre><code># ResCycler: notes for coding agents
+    <div class="now"><div class="cap">After the study · one rule</div><pre><code># ResCycler: notes for coding agents
 
 - Running the app or displayplacer moves the user&#x27;s real monitors. Do not launch ResCycler (`open`, `rescycler`, `.build/ResCycler.app`) or run `displayplacer` unless the user asks in this session. Check behaviour with `swift test`, which uses simulated displays.</code></pre></div>
   </div>
@@ -248,7 +248,7 @@ cd agents-md-study && scripts/reproduce.sh</code></pre>
     <tr><td>Rules that must hold before the first action</td><td>AGENTS.md</td><td>Test 3</td></tr>
     <tr><td>Copies of the docs</td><td>Nowhere</td><td>Test 2; ETH study</td></tr>
   </table></div>
-  <p>ResCycler now follows this split: the release steps are in <code>docs/build-and-test.md</code> (<a href="https://github.com/yurykoretskiy/rescycler/pull/2">PR #2</a>) and the root <code>AGENTS.md</code> holds a single rule (<a href="https://github.com/yurykoretskiy/rescycler/commit/da807ee">da807ee</a>). Human-friendly and agent-friendly documentation aren't competing goals. They need different information at different stages.</p>
+  <p>Right after the study (3 Dec 2026), ResCycler adopted this split: the release steps went into <code>docs/build-and-test.md</code> (<a href="https://github.com/yurykoretskiy/rescycler/pull/2">PR #2</a>) and the root <code>AGENTS.md</code> held a single rule (<a href="https://github.com/yurykoretskiy/rescycler/commit/da807ee">da807ee</a>). Human-friendly and agent-friendly documentation aren't competing goals. They need different information at different stages.</p>
 </section>
 
 <section id="limits">

@@ -29,6 +29,6 @@ In version 2 the agent that placed the notes also left the heading "ResCycler: n
 
 To build all versions side by side, run [`../scripts/reproduce.sh`](../scripts/reproduce.sh).
 
-## What ResCycler looks like today
+## What ResCycler adopted after the study (3 Dec 2026)
 
-After the study, ResCycler adopted the split the results pointed to: the release steps went into the normal docs ([PR #2](https://github.com/yurykoretskiy/rescycler/pull/2), commit [`73d8634`](https://github.com/yurykoretskiy/rescycler/commit/73d8634)) and the root `AGENTS.md` holds only the behaviour rule (commit [`da807ee`](https://github.com/yurykoretskiy/rescycler/commit/da807ee)). Frozen copy: [`../repos/4-after-study/`](../repos/4-after-study/).
+After the study, ResCycler adopted the split the results pointed to: the release steps went into the normal docs ([PR #2](https://github.com/yurykoretskiy/rescycler/pull/2), commit [`73d8634`](https://github.com/yurykoretskiy/rescycler/commit/73d8634)) and the root `AGENTS.md` kept only the behaviour rule (commit [`da807ee`](https://github.com/yurykoretskiy/rescycler/commit/da807ee)). Frozen copy: [`../repos/4-after-study/`](../repos/4-after-study/). ResCycler itself may change later; the study refers only to these pinned commits.
