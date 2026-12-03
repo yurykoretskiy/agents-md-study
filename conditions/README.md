@@ -27,7 +27,7 @@ The notes are word for word the same in versions 2 and 3.
 
 In version 2 the agent that placed the notes also left the heading "ResCycler: notes for coding agents" inside the README's compatibility section. It is kept as the run saved it.
 
-To build all versions side by side, run [`../scripts/reproduce.sh`](../scripts/reproduce.sh).
+Full copies of every version: [`../repos/`](../repos/).
 
 ## What ResCycler adopted after the study (3 Dec 2026)
 

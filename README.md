@@ -42,18 +42,11 @@ Rule: don't launch the app or the display tool unless the user asks. Three displ
 | [`tasks/`](tasks/) | exact prompts and answer keys |
 | [`repos/`](repos/) | frozen research copies of ResCycler: the three tested versions, plus the project after the study |
 | [`conditions/`](conditions/) | the versions of ResCycler: changed files and diffs against commit `821d8e3` |
-| [`scripts/reproduce.sh`](scripts/reproduce.sh) | rebuilds every version side by side, ready to give to your own agent |
 | [`images/`](images/) | the figures used in the report |
 
-## Reproduce
+## Re-run a test
 
-```sh
-git clone https://github.com/yurykoretskiy/agents-md-study.git
-cd agents-md-study
-scripts/reproduce.sh          # creates versions/1-original, 2-improved-docs, 3-agents-md, ...
-```
-
-Then give each folder to your coding agent with the prompts in [`tasks/`](tasks/).
+Give your coding agent a folder from [`repos/`](repos/) and a prompt from [`tasks/`](tasks/).
 
 ## Limits
 
