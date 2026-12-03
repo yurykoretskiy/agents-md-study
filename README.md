@@ -1,19 +1,36 @@
-# Can AGENTS.md cut AI costs? A study on a real project
+# Can AGENTS.md cut AI costs? An experiment on a real project
 
 **[Read the full report →](https://yurykoretskiy.github.io/agents-md-study/)**
 
-<img src="images/01-answer.png" alt="Can AGENTS.md cut AI costs? The short answer: Yes. 01 Knowledge management, 02 Behavioural governance." width="420">
+<img src="images/01-answer.png" alt="Can AGENTS.md cut AI costs? The short answer: Yes. Knowledge management and behavioural governance." width="420">
 
-A controlled test of where coding-agent instructions belong, run on my open-source macOS app [ResCycler](https://github.com/yurykoretskiy/rescycler). Three tests, 27 agent runs, blind grading.
+While preparing my open-source macOS app, [ResCycler](https://github.com/yurykoretskiy/rescycler), for public release, both Claude and Codex suggested adding a central AGENTS.md file. I wanted to know what it actually changes, so I tested it.
 
-| Finding | Result |
-|---|---|
-| Release steps written down vs not | 60% lower estimated cost, but the agent stopped checking and answered less precisely |
-| Same steps in the docs vs in AGENTS.md | about 5% cost difference |
-| Behaviour rule: none / in docs / in AGENTS.md | 3 of 3, 2 of 3, 0 of 3 agents broke it (simulated runs) |
-| Tokens with the rule in AGENTS.md vs no rule | 30% fewer |
+📚 Documentation tells an agent what it needs to know.<br>
+🛡 Agent instructions tell an agent how it should behave.
 
-**Takeaway:** facts belong in the normal docs; rules that must hold before the agent's first action belong in AGENTS.md.
+**Approach.** I compared three versions of the same repository:
+
+1. Original docs
+2. Improved general docs
+3. The same instructions in AGENTS.md
+
+Codex (GPT-6.2 Sol, high effort) did the tasks. Claude (Opus 5.5, high effort) graded the answers blind. The setup followed OpenAI's and Anthropic's agent testing guides.
+
+**📚 Knowledge: good docs do the heavy lifting**
+
+- At first, AGENTS.md reduced estimated costs by 60%. But the agent had answered from the file without checking anything, and the answers were less precise.
+- When the agent could read the project normally, putting the same instructions in the docs or in AGENTS.md cost about the same: only a 5% difference.
+
+**🛡 Behaviour: where AGENTS.md actually won**
+
+Rule: don't launch the app or the display tool unless the user asks. Three display troubleshooting scenarios per setup, in a simulated environment. Agents that broke the rule:
+
+- No rule: 3 of 3
+- Rule in the docs: 2 of 3
+- Rule in AGENTS.md: 0 of 3, using 30% fewer tokens than with no rule
+
+**Takeaway:** write down what agents need to know, and put the rules they must follow where they read them first. This is one project, so it's a signal rather than proof.
 
 ## What's here
 
@@ -40,7 +57,7 @@ Then give each folder to your coding agent with the prompts in [`tasks/`](tasks/
 
 ## Limits
 
-One project, small samples (3 runs per version in Tests 1–2, 1 per prompt in Test 3), simulated tools in Test 3, and costs estimated from third-party prices. A signal, not proof. Details in [`METHOD.md`](METHOD.md).
+One project, a few runs per setup, a simulated environment for the behaviour test, and estimated costs. A signal, not proof. Details in [`METHOD.md`](METHOD.md).
 
 ---
 
