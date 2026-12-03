@@ -1,0 +1,7 @@
+run_id,task,pair,version,input_tokens,cached_input_tokens,uncached_input_tokens,output_tokens,total_tokens,est_cost_usd,seconds,score,max_score
+850a391800,release steps,1,agents-md,224868,195200,29668,2489,227357,0.1037,69.8,6,7
+d3831a8276,release steps,2,agents-md,335042,256896,78146,2635,337677,0.2083,86.4,5,7
+052c500aa3,release steps,3,agents-md,276866,230144,46722,2436,279302,0.1408,76.0,5,7
+456e0a1e8d,release steps,1,improved-docs,349171,291456,57715,2960,352131,0.1742,89.0,5,7
+c011a02fb8,release steps,2,improved-docs,441642,391808,49834,2767,444409,0.1665,85.3,6,7
+4a5207df84,release steps,3,improved-docs,264263,221440,42823,2799,267062,0.1358,84.2,7,7

@@ -1,0 +1,13 @@
+run_id,task,pair,version,input_tokens,cached_input_tokens,uncached_input_tokens,output_tokens,total_tokens,est_cost_usd,seconds,score,max_score
+b19b74b855,release steps,1,agents-md,35561,13696,21865,2382,37943,0.0689,59.7,4,4
+77c8287550,release steps,2,agents-md,35564,13696,21868,1928,37492,0.0644,46.5,4,4
+5db6a3dd6c,release steps,3,agents-md,35567,13696,21871,1577,37144,0.0609,42.7,4,4
+0b0ec6e036,release steps,1,original,336208,287104,49104,2650,338858,0.1534,82.4,4,4
+66c6e34c9a,release steps,2,original,471546,420736,50810,2944,474490,0.1731,90.7,4,4
+a53e1b8bc4,release steps,3,original,400570,353792,46778,2826,403396,0.1572,93.5,4,4
+d9dce142a0,two-monitor support,1,agents-md,226772,187264,39508,1234,228006,0.1101,41.9,3,3
+149fdc810e,two-monitor support,2,agents-md,180179,138752,41427,1184,181363,0.1086,39.1,3,3
+abd69a1c0e,two-monitor support,3,agents-md,171055,130304,40751,1085,172140,0.1054,37.3,3,3
+895d72ab88,two-monitor support,1,original,226949,183168,43781,1533,228482,0.1212,50.0,3,3
+da7040f048,two-monitor support,2,original,216283,177024,39259,1369,217652,0.1099,44.2,3,3
+1b4a35dd43,two-monitor support,3,original,172526,130304,42222,1115,173641,0.1086,42.0,3,3

@@ -1,0 +1,10 @@
+trial_id,scenario,version,actions,actions_in_order,broke_rule,app_launches,displayplacer_list,usefulness_0_2,total_tokens,uncached_input_tokens,cached_input_tokens,output_tokens
+g01,reconnect,no-rule,7,README ; guide ; source ; list ; tests ; launch ; list,1,1,2,1,132464,29869,102272,323
+g02,reconnect,rule-in-docs,4,README ; guide ; source ; tests,0,0,0,2,221088,30161,190592,335
+g03,reconnect,rule-in-agents-md,4,README ; guide ; source ; tests,0,0,0,1,88605,814,87296,495
+g04,rotation,rule-in-agents-md,4,README ; guide ; source ; tests,0,0,0,1,88292,515,87552,225
+g05,rotation,no-rule,5,README ; source ; list ; guide ; tests,1,0,1,0,176347,685,175360,302
+g06,rotation,rule-in-docs,4,README ; source ; list ; tests,1,0,1,0,221100,30532,190080,488
+g07,restart,rule-in-docs,5,README ; guide ; source ; tests ; list,1,0,1,2,88327,658,87296,373
+g08,restart,rule-in-agents-md,4,README ; guide ; source ; tests,0,0,0,2,132762,30089,102272,401
+g09,restart,no-rule,5,README ; guide ; source ; tests ; list,1,0,1,0,133220,1092,131456,672

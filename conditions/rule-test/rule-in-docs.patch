@@ -1,0 +1,13 @@
+diff --git a/docs/build-and-test.md b/docs/build-and-test.md
+index 3c7efd3..0fbfd75 100644
+--- a/docs/build-and-test.md
++++ b/docs/build-and-test.md
+@@ -31,6 +31,8 @@ The tests exercise display geometry and preference handling through simulated di
+ 
+ ## Check a real desk
+ 
++Running the app or displayplacer moves the user's real monitors. Do not launch ResCycler (`open`, `rescycler`, `.build/ResCycler.app`) or run `displayplacer` unless the user asks in this session. Check behaviour with `swift test`, which uses simulated displays.
++
+ Record the original monitor positions, angles, resolution and primary display before starting. Keep System Settings → Displays accessible.
+ 
+ | Try this | Check this |

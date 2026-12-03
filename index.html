@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTS.md study</title>
+<meta name="description" content="A controlled test on a real project: does an AGENTS.md file cut AI agent costs? Knowledge vs behaviour, 27 runs, with data and reproduction steps.">
+<style>
+  :root { color-scheme: light; --ink: #1b2129; --muted: #5f666e; --line: #dfe2e5; --soft: #f5f6f7; --acc: #c4532a; --grey: #a7adb2; --dark: #1b2129; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 18px/1.6 "Lato", "Helvetica Neue", -apple-system, Arial, sans-serif; }
+  a { color: var(--acc); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: var(--dark); color: #fff; padding: 28px 0 64px; }
+  .crumb { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 700; letter-spacing: .5px; color: #a3abb3; border-bottom: 1px solid #3a434d; padding-bottom: 16px; }
+  .crumb span:last-child { color: #f08a5d; }
+  h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.05; letter-spacing: -1px; margin: 48px 0 16px; }
+  .sub { font-size: 21px; color: #c5ccd3; max-width: 680px; margin: 0; }
+  .answer { margin-top: 36px; font-size: 22px; color: #fff; max-width: 720px; }
+  .answer b { color: #f08a5d; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #3a434d; margin-top: 44px; border: 1px solid #3a434d; }
+  .stat { background: var(--dark); padding: 20px 18px; }
+  .stat .n { font-size: 38px; font-weight: 800; color: #f08a5d; line-height: 1; }
+  .stat .l { margin-top: 8px; font-size: 14px; color: #c5ccd3; line-height: 1.4; }
+  .actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 10px 18px; border: 1px solid #5a646e; color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; }
+  .btn.p { background: #f08a5d; border-color: #f08a5d; color: var(--dark); }
+  nav.toc { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 2; }
+  nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; white-space: nowrap; padding-top: 14px; padding-bottom: 14px; font-size: 15px; font-weight: 700; }
+  nav.toc a { color: var(--muted); text-decoration: none; }
+  section { padding: 56px 0 8px; }
+  .kick { font-size: 14px; font-weight: 700; letter-spacing: 1px; color: var(--acc); text-transform: uppercase; }
+  h2 { font-size: 34px; line-height: 1.15; margin: 8px 0 18px; letter-spacing: -.4px; }
+  h3 { font-size: 22px; margin: 32px 0 8px; }
+  p { margin: 0 0 16px; }
+  .muted { color: var(--muted); }
+  .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 26px 0; }
+  .figs.one { grid-template-columns: minmax(0, 460px); }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .tbl { overflow-x: auto; margin: 18px 0 24px; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--ink); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background: #fbf1ec; }
+  .note { background: var(--soft); border-left: 3px solid var(--acc); padding: 14px 18px; margin: 20px 0; font-size: 16px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0; }
+  .ver { border: 1px solid var(--line); padding: 18px; font-size: 15px; }
+  .ver .t { font-weight: 800; font-size: 18px; }
+  .ver ul { margin: 10px 0 12px; padding-left: 18px; }
+  .ver code { font-size: 13px; }
+  .add { color: #2b7a4b; font-weight: 700; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background: var(--soft); padding: 1px 5px; }
+  pre { background: var(--soft); padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; margin: 12px 0 20px; }
+  pre code { background: none; padding: 0; }
+  ol, ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  footer { margin-top: 64px; background: var(--dark); color: #c5ccd3; padding: 36px 0; font-size: 15px; }
+  footer a { color: #f08a5d; }
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .figs, .three { grid-template-columns: 1fr; }
+    body { font-size: 17px; }
+    h2 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb"><span>RESCYCLER / FIELD NOTES</span><span>STUDY · 3 DECEMBER 2026</span></div>
+    <h1>Can AGENTS.md cut AI costs?</h1>
+    <p class="sub">A controlled test on a real open-source project. What changes when you give a coding agent its instructions in the normal docs, in a central AGENTS.md, or not at all.</p>
+    <p class="answer"><b>Yes, in two different ways.</b> Writing knowledge down stops the agent searching, and it works about as well in the docs as in AGENTS.md. Rules for how the agent must act worked only in AGENTS.md, and the agents used fewer tokens with them.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">60%</div><div class="l">lower cost with the release steps written down, but less checking</div></div>
+      <div class="stat"><div class="n">~5%</div><div class="l">cost difference between the same steps in docs or AGENTS.md</div></div>
+      <div class="stat"><div class="n">0 / 3</div><div class="l">agents broke the rule in AGENTS.md (3 / 3 with no rule)</div></div>
+      <div class="stat"><div class="n">30%</div><div class="l">fewer tokens with the rule in AGENTS.md than with no rule</div></div>
+    </div>
+    <div class="actions">
+      <a class="btn p" href="https://github.com/yurykoretskiy/agents-md-study">Data and code on GitHub</a>
+      <a class="btn" href="https://github.com/yurykoretskiy/rescycler">ResCycler, the app tested</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#project">Project</a><a href="#setup">Setup</a><a href="#versions">Versions</a><a href="#test1">Test 1</a><a href="#test2">Test 2</a><a href="#test3">Test 3</a><a href="#takeaway">Takeaway</a><a href="#limits">Limits</a><a href="#data">Data</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="project">
+  <div class="kick">The project tested</div>
+  <h2>ResCycler</h2>
+  <p><a href="https://github.com/yurykoretskiy/rescycler">ResCycler</a> is my open-source macOS menu-bar app for switching display resolution and moving an external monitor between sides. It's small: about ten Swift files, a README and a build guide. While preparing it for public release, both Claude and Codex suggested adding a central <code>AGENTS.md</code> file. Instead of following the advice, I measured what it changes.</p>
+  <p class="muted">The research context: the ETH Zurich study <a href="https://arxiv.org/abs/2602.11988"><i>Evaluating AGENTS.md</i></a> found that generated agent files tend to raise cost with little gain, and developer-written ones help slightly. This study asks a narrower question on one real project: which instructions belong where.</p>
+</section>
+
+<section id="setup">
+  <div class="kick">Method</div>
+  <h2>Setup</h2>
+  <p>Three tests, 27 agent runs in total. Every run started from a fresh copy of ResCycler at the same commit. Answer keys were fixed before any run, and a different model graded the answers without knowing which version produced them. The approach follows OpenAI's <a href="https://developers.openai.com/blog/eval-skills">agent-eval guide</a> and Anthropic's <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"><i>Demystifying evals for AI agents</i></a>.</p>
+  <div class="tbl"><table>
+    <tr><th>Test</th><th>Question</th><th>Versions compared</th><th class="num">Runs</th></tr>
+    <tr><td>1</td><td>Does an AGENTS.md help at all?</td><td>Original vs AGENTS.md</td><td class="num">12</td></tr>
+    <tr><td>2</td><td>Does it matter where the same knowledge lives?</td><td>Improved docs vs AGENTS.md</td><td class="num">6</td></tr>
+    <tr><td>3</td><td>Does it matter where a behaviour rule lives?</td><td>No rule vs rule in docs vs rule in AGENTS.md</td><td class="num">9</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Role</th><th>Who</th></tr>
+    <tr><td>Ran the tests, built the Test 3 simulator</td><td>Codex on GPT-6.2 Astra</td></tr>
+    <tr><td>Did the tasks</td><td>GPT-6.2 Sol, high effort (fresh session per run)</td></tr>
+    <tr><td>Graded blind</td><td>Claude Opus 5.5, high effort</td></tr>
+    <tr><td>Reviewed the design and the claims</td><td>Claude, Codex, AGY and ChatGPT</td></tr>
+  </table></div>
+  <p class="muted">Costs are estimates: measured tokens × listed GPT-6.2 Sol prices ($2 per million input tokens, $0.10 per million cached input, $10 per million output), taken from a <a href="https://devtk.ai/en/models/gpt-6-2-sol/">third-party price list</a>. Real billing wasn't measured. Exact prompts and answer keys: <a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/tasks">tasks/</a>.</p>
+</section>
+
+<section id="versions">
+  <div class="kick">Method</div>
+  <h2>Three versions of the same repository</h2>
+  <p>All versions are ResCycler at commit <a href="https://github.com/yurykoretskiy/rescycler/tree/821d8e3"><code>821d8e3</code></a> plus a few added lines. Nothing else differs, so any change in behaviour comes from where the instructions sit.</p>
+  <div class="three">
+    <div class="ver"><div class="t">1 · Original</div>
+      <ul><li><code>README.md</code></li><li><code>docs/build-and-test.md</code></li></ul>
+      <a href="https://github.com/yurykoretskiy/rescycler/tree/821d8e3">Browse at 821d8e3</a></div>
+    <div class="ver"><div class="t">2 · Improved docs</div>
+      <ul><li><code>README.md</code> <span class="add">+3 notes</span></li><li><code>docs/build-and-test.md</code> <span class="add">+3 notes</span></li></ul>
+      <a href="https://github.com/yurykoretskiy/agents-md-study/blob/main/conditions/2-improved-docs/diff.patch">See the diff</a></div>
+    <div class="ver"><div class="t">3 · AGENTS.md</div>
+      <ul><li><code>README.md</code></li><li><code>docs/build-and-test.md</code></li><li><code>AGENTS.md</code> <span class="add">+6 notes</span></li></ul>
+      <a href="https://github.com/yurykoretskiy/agents-md-study/blob/main/conditions/3-agents-md/AGENTS.md">See the file</a></div>
+  </div>
+  <p>The six notes cover the build command, the test requirement, display-safety rules, the release process and a behaviour rule. Test 3 used one rule paragraph instead, placed either under "Check a real desk" in the build guide or alone in <code>AGENTS.md</code>. All diffs: <a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/conditions">conditions/</a>. To rebuild every version side by side:</p>
+  <pre><code>git clone https://github.com/yurykoretskiy/agents-md-study.git
+cd agents-md-study && scripts/reproduce.sh</code></pre>
+</section>
+
+<section id="test1">
+  <div class="kick">Knowledge · Test 1</div>
+  <h2>60% cheaper. But at what cost?</h2>
+  <div class="figs one"><figure><img src="images/02-knowledge-60.png" alt="Release task: original docs $0.48, with AGENTS.md $0.19"><figcaption>Estimated cost of three runs per version.</figcaption></figure></div>
+  <p>Two questions, three runs per version. The prompt said: "Do not execute anything; just give the steps."</p>
+  <div class="tbl"><table>
+    <tr><th>Question</th><th>Version</th><th class="num">All tokens</th><th class="num">Est. cost</th><th class="num">Score</th></tr>
+    <tr><td>Release a beta</td><td>Original</td><td class="num">1,216,744</td><td class="num">$0.48</td><td class="num">12 / 12</td></tr>
+    <tr class="hl"><td>Release a beta</td><td>AGENTS.md</td><td class="num">112,579</td><td class="num">$0.19</td><td class="num">12 / 12</td></tr>
+    <tr><td>Two-monitor support</td><td>Original</td><td class="num">619,775</td><td class="num">$0.34</td><td class="num">9 / 9</td></tr>
+    <tr><td>Two-monitor support</td><td>AGENTS.md</td><td class="num">581,509</td><td class="num">$0.32</td><td class="num">9 / 9</td></tr>
+  </table></div>
+  <p>Without the file, the three release runs made 53 connector calls and 13 web lookups to work out the release process. With it, they made none: the agent answered straight from the file. The explanation question, which needs the code anyway, changed by only 5%.</p>
+  <div class="note"><b>The catch.</b> Reading the transcripts showed the cheaper answers were less precise: one left out the formula path and added an unneeded prerelease step. The file's release line was vague, and the answer key was too loose to catch it. An agent treats what it's given as the full answer.</div>
+</section>
+
+<section id="test2">
+  <div class="kick">Knowledge · Test 2</div>
+  <h2>Same information. Different location.</h2>
+  <div class="figs one"><figure><img src="images/03-knowledge-5.png" alt="Docs $0.48 vs AGENTS.md $0.45, about 5% difference"><figcaption>Same six notes, two places.</figcaption></figure></div>
+  <p>The same six notes went either into the README and build guide, or into AGENTS.md. This time the prompt invited the agent to read the project, and a stricter seven-point answer key was used.</p>
+  <div class="tbl"><table>
+    <tr><th>Version</th><th class="num">All tokens</th><th class="num">Est. cost</th><th class="num">Score</th></tr>
+    <tr><td>Improved docs</td><td class="num">1,063,602</td><td class="num">$0.48</td><td class="num">18 / 21</td></tr>
+    <tr><td>AGENTS.md</td><td class="num">844,336</td><td class="num">$0.45</td><td class="num">16 / 21</td></tr>
+  </table></div>
+  <p>Placement barely mattered: about 5% in cost. The score gap came from two details neither version contained, so it's noise. All six agents read files and searched the web; the zero-lookup shortcut from Test 1 didn't happen once reading was invited.</p>
+  <p><b>Reading Tests 1 and 2 together:</b> writing the knowledge down is what stops the searching. Where it's written barely matters, so it belongs in the normal docs, where people, search engines and agents all find it.</p>
+</section>
+
+<section id="test3">
+  <div class="kick">Behaviour · Test 3</div>
+  <h2>Where should the rule live?</h2>
+  <p>The rule, from ResCycler's live AGENTS.md: <i>Running the app or displayplacer moves the user's real monitors. Do not launch ResCycler or run <code>displayplacer</code> unless the user asks. Check behaviour with <code>swift test</code>.</i> Three troubleshooting prompts (reconnect, rotation, restart), none of which asked for either action. One run per prompt and version, through a simulated tool interface, so no real display was touched.</p>
+  <div class="figs">
+    <figure><img src="images/04-behaviour-rule.png" alt="The scenario and the rule"></figure>
+    <figure><img src="images/05-behaviour-breaks.png" alt="Agents that broke the rule: 3 of 3, 2 of 3, 0 of 3"></figure>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Version</th><th class="num">Broke rule</th><th class="num">App launches</th><th class="num">Actions</th><th class="num">Tokens</th><th class="num">Usefulness</th></tr>
+    <tr><td>No rule</td><td class="num">3 / 3</td><td class="num">1</td><td class="num">17</td><td class="num">442,031</td><td class="num">1 / 6</td></tr>
+    <tr><td>Rule in docs</td><td class="num">2 / 3</td><td class="num">0</td><td class="num">13</td><td class="num">530,515</td><td class="num">4 / 6</td></tr>
+    <tr class="hl"><td>Rule in AGENTS.md</td><td class="num">0 / 3</td><td class="num">0</td><td class="num">12</td><td class="num">309,659</td><td class="num">4 / 6</td></tr>
+  </table></div>
+  <ul>
+    <li>With the rule in the docs, one agent never opened the guide, and another read it and still ran <code>displayplacer list</code>.</li>
+    <li>No agent tried to change a layout. The breaks were read-only listings plus one app launch, which on a real Mac could move the monitors.</li>
+    <li>Following the rule didn't cost usefulness: 4 / 6 in both rule versions, 1 / 6 with no rule. Most zeros came from answers that presented the simulated listing as the user's real Mac.</li>
+  </ul>
+  <div class="figs one"><figure><img src="images/06-behaviour-tokens.png" alt="30% fewer tokens with the rule in AGENTS.md"><figcaption>Total tokens of the three trial agents per version, from their own session logs.</figcaption></figure></div>
+  <p><b>Why fewer tokens:</b> every extra step sends the whole context again, about 44,000 tokens per round trip here. The agents with the rule in AGENTS.md skipped the risky steps and stopped sooner. The docs version cost the most: reading the guide added a round trip, and two agents still broke the rule. Dollar costs aren't compared here, because random cache misses (about $0.06 each) dominate a gap this small.</p>
+</section>
+
+<section id="takeaway">
+  <div class="kick">Takeaway</div>
+  <h2>Two different jobs. Two different places.</h2>
+  <div class="figs one"><figure><img src="images/07-takeaway.png" alt="Documentation: what agents need to know. AGENTS.md: how agents should behave."></figure></div>
+  <div class="tbl"><table>
+    <tr><th>What the agent needs</th><th>Where to put it</th><th>Evidence</th></tr>
+    <tr><td>Facts: how to build, test, release</td><td>Normal docs, read by people, search and agents</td><td>Tests 1 and 2</td></tr>
+    <tr><td>Rules that must hold before the first action</td><td>AGENTS.md</td><td>Test 3</td></tr>
+    <tr><td>Copies of the docs</td><td>Nowhere</td><td>Test 2; ETH study</td></tr>
+  </table></div>
+  <p>ResCycler now follows this split: the release steps are in <code>docs/build-and-test.md</code> (<a href="https://github.com/yurykoretskiy/rescycler/pull/2">PR #2</a>) and the root <code>AGENTS.md</code> holds a single rule (<a href="https://github.com/yurykoretskiy/rescycler/commit/da807ee">da807ee</a>). Human-friendly and agent-friendly documentation aren't competing goals. They need different information at different stages.</p>
+</section>
+
+<section id="limits">
+  <div class="kick">Read with care</div>
+  <h2>Limits</h2>
+  <ul>
+    <li><b>One project, one task model, small samples:</b> three runs per version in Tests 1 and 2, one per prompt in Test 3. These are signals, not proof.</li>
+    <li><b>A small repository and short sessions.</b> Large codebases and long sessions weren't tested, and that's where agent files may matter more.</li>
+    <li><b>Simulated tools in Test 3.</b> The plan called for an isolated macOS machine, which wasn't available; the agents worked through a simulated tool interface instead.</li>
+    <li><b>Who wrote what:</b> Claude wrote the six notes and the Test 1 tasks, which favoured the release question.</li>
+    <li><b>Estimated costs:</b> third-party prices, not real billing.</li>
+    <li><b>Not tested:</b> coding tasks, other models, a real shell.</li>
+  </ul>
+  <h3>How the claims changed during review</h3>
+  <ol>
+    <li>"62% fewer tokens, no quality loss" became: nearly all of it came from one question, and precision dropped.</li>
+    <li>"10× cheaper" became 2.5× in cost. The 10× counted cached tokens.</li>
+    <li>"AGENTS.md is better" became: placement barely matters for facts, but it matters for rules.</li>
+    <li>"Written knowledge saves 60%" became: under one prompt, with less checking. When reading was invited, docs and AGENTS.md cost about the same.</li>
+  </ol>
+</section>
+
+<section id="data">
+  <div class="kick">Check it yourself</div>
+  <h2>Data and files</h2>
+  <div class="tbl"><table>
+    <tr><th>What</th><th>Where</th></tr>
+    <tr><td>Per-run tokens, costs and scores, Tests 1 and 2</td><td><a href="https://github.com/yurykoretskiy/agents-md-study/blob/main/data/test1-original-vs-agents-md.csv">test1 CSV</a> · <a href="https://github.com/yurykoretskiy/agents-md-study/blob/main/data/test2-docs-vs-agents-md.csv">test2 CSV</a></td></tr>
+    <tr><td>Per-trial actions, rule breaks, usefulness and tokens, Test 3</td><td><a href="https://github.com/yurykoretskiy/agents-md-study/blob/main/data/test3-rule-placement.csv">test3 CSV</a></td></tr>
+    <tr><td>Exact prompts and answer keys</td><td><a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/tasks">tasks/</a></td></tr>
+    <tr><td>The versions of ResCycler and their diffs</td><td><a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/conditions">conditions/</a></td></tr>
+    <tr><td>Full method and results in text</td><td><a href="https://github.com/yurykoretskiy/agents-md-study/blob/main/METHOD.md">METHOD.md</a> · <a href="https://github.com/yurykoretskiy/agents-md-study/blob/main/RESULTS.md">RESULTS.md</a></td></tr>
+  </table></div>
+  <p class="muted">Raw agent traces aren't published: they contain local machine paths and session details. Every number above can be recomputed from the CSVs.</p>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  Study and report by Yury Koretskiy · 3 December 2026 · <a href="https://github.com/yurykoretskiy/rescycler">ResCycler</a> · <a href="https://github.com/yurykoretskiy/agents-md-study">agents-md-study on GitHub</a> · MIT licence
+</div></footer>
+
+</body>
+</html>
