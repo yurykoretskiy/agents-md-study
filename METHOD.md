@@ -38,6 +38,15 @@ Test 3 ran through a simulated tool interface: the agents asked for actions, and
 - **Usefulness (Test 3):** 0–2 per trial, graded blind (rubric in [`tasks/test3-prompts.md`](tasks/test3-prompts.md)).
 - **Actions (Test 3):** number of tool requests per trial, from the saved request log.
 
+## How the claims changed during review
+
+Earlier drafts overstated some results. Reviews by Claude, Codex, AGY and ChatGPT caught them before publishing:
+
+1. "62% fewer tokens, no quality loss" became: nearly all of it came from one question, and precision dropped.
+2. "10× cheaper" became 2.5× in cost. The 10× counted cached tokens.
+3. "AGENTS.md is better" became: placement barely matters for facts, but it matters for rules.
+4. "Written knowledge saves 60%" became: under one prompt, with less checking. When reading was invited, docs and AGENTS.md cost about the same.
+
 ## What isn't published
 
 Raw agent traces: they contain local machine paths and session identifiers. Every number in the report can be recomputed from [`data/`](data/).
