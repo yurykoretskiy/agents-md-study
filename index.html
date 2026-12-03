@@ -129,15 +129,25 @@
   <div class="three">
     <div class="ver"><div class="t">1 · Original</div>
       <ul><li><code>README.md</code></li><li><code>docs/build-and-test.md</code></li></ul>
-      <a href="https://github.com/yurykoretskiy/rescycler/tree/821d8e3">Browse at 821d8e3</a></div>
+      <a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/repos/1-original">Browse the files</a></div>
     <div class="ver"><div class="t">2 · Improved docs</div>
       <ul><li><code>README.md</code> <span class="add">+3 notes</span></li><li><code>docs/build-and-test.md</code> <span class="add">+3 notes</span></li></ul>
-      <a href="https://github.com/yurykoretskiy/agents-md-study/blob/main/conditions/2-improved-docs/diff.patch">See the diff</a></div>
+      <a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/repos/2-improved-docs">Browse the files</a> · <a href="https://github.com/yurykoretskiy/agents-md-study/blob/main/conditions/2-improved-docs/diff.patch">diff</a></div>
     <div class="ver"><div class="t">3 · AGENTS.md</div>
       <ul><li><code>README.md</code></li><li><code>docs/build-and-test.md</code></li><li><code>AGENTS.md</code> <span class="add">+6 notes</span></li></ul>
-      <a href="https://github.com/yurykoretskiy/agents-md-study/blob/main/conditions/3-agents-md/AGENTS.md">See the file</a></div>
+      <a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/repos/3-agents-md">Browse the files</a> · <a href="https://github.com/yurykoretskiy/agents-md-study/blob/main/repos/3-agents-md/AGENTS.md">AGENTS.md</a></div>
   </div>
-  <p>The six notes cover the build command, the test requirement, display-safety rules, the release process and a behaviour rule. Test 3 used one rule paragraph instead, placed either under "Check a real desk" in the build guide or alone in <code>AGENTS.md</code>. All diffs: <a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/conditions">conditions/</a>. To rebuild every version side by side:</p>
+  <p><b>Same six notes, word for word. Only the place changed.</b></p>
+  <div class="tbl"><table>
+    <tr><th>Note</th><th>2 · Improved docs</th><th>3 · AGENTS.md</th></tr>
+    <tr><td>Don't launch the app or displayplacer unless asked</td><td>Build guide, "Check a real desk"</td><td>AGENTS.md</td></tr>
+    <tr><td>Build with <code>./scripts/build-app</code>, not plain <code>swift build</code></td><td>Build guide, "Build a local copy"</td><td>AGENTS.md</td></tr>
+    <tr><td><code>swift test</code> needs full Xcode</td><td>Build guide, "Regression tests"</td><td>AGENTS.md</td></tr>
+    <tr><td>Side changes keep rotation and the primary display</td><td>README, compatibility section</td><td>AGENTS.md</td></tr>
+    <tr><td>Releases need a Homebrew formula update</td><td>README, before "Feedback"</td><td>AGENTS.md</td></tr>
+    <tr><td>Pointer to the build guide for people</td><td>README</td><td>AGENTS.md</td></tr>
+  </table></div>
+  <p>Test 3 used one rule paragraph instead, placed either under "Check a real desk" in the build guide or alone in <code>AGENTS.md</code>. Full copies of all three versions: <a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/repos">repos/</a>. Diffs: <a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/conditions">conditions/</a>. To rebuild every version yourself:</p>
   <pre><code>git clone https://github.com/yurykoretskiy/agents-md-study.git
 cd agents-md-study && scripts/reproduce.sh</code></pre>
 </section>
