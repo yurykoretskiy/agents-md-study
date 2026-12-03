@@ -50,6 +50,13 @@
   .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0; }
   .ver { border: 1px solid var(--line); padding: 18px; font-size: 15px; }
   .ver .t { font-weight: 800; font-size: 18px; }
+  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 12px; align-items: stretch; margin: 22px 0 8px; }
+  .flow .st { border: 1px solid var(--line); padding: 16px 18px; font-size: 15px; }
+  .flow .st.now { border: 2px solid var(--acc); }
+  .flow .k { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .flow .now .k { color: var(--acc); }
+  .flow .t { font-weight: 800; font-size: 17px; margin: 4px 0 6px; }
+  .flow .ar { align-self: center; font-size: 22px; color: var(--muted); }
   .ver ul { margin: 10px 0 12px; padding-left: 18px; }
   .ver code { font-size: 13px; }
   .add { color: #2b7a4b; font-weight: 700; }
@@ -62,7 +69,8 @@
   footer a { color: #f08a5d; }
   @media (max-width: 760px) {
     .stats { grid-template-columns: 1fr 1fr; }
-    .figs, .three { grid-template-columns: 1fr; }
+    .figs, .three, .flow { grid-template-columns: 1fr; }
+    .flow .ar { transform: rotate(90deg); justify-self: center; }
     body { font-size: 17px; }
     h2 { font-size: 28px; }
   }
@@ -125,8 +133,15 @@
 <section id="versions">
   <div class="kick">Method</div>
   <h2>Three versions of the same repository</h2>
+  <div class="flow">
+    <div class="st"><div class="k">Before</div><div class="t">Original ResCycler</div>No AGENTS.md. Release steps not written down.<br><a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/repos/1-original">Frozen copy</a> · <code>821d8e3</code></div>
+    <div class="ar">→</div>
+    <div class="st"><div class="k">Tested</div><div class="t">Three versions</div>Original, improved docs, AGENTS.md. Same six notes in the last two.<br><a href="#versions-detail">Details below</a></div>
+    <div class="ar">→</div>
+    <div class="st now"><div class="k">Now</div><div class="t">After the study</div>Release steps in the build guide. AGENTS.md holds one rule only.<br><a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/repos/4-after-study">Frozen copy</a> · <code>73d8634</code> · <a href="https://github.com/yurykoretskiy/rescycler">live project</a></div>
+  </div>
   <p>All versions are ResCycler at commit <a href="https://github.com/yurykoretskiy/rescycler/tree/821d8e3"><code>821d8e3</code></a> plus a few added lines. Nothing else differs, so any change in behaviour comes from where the instructions sit.</p>
-  <div class="three">
+  <div class="three" id="versions-detail">
     <div class="ver"><div class="t">1 · Original</div>
       <ul><li><code>README.md</code></li><li><code>docs/build-and-test.md</code></li></ul>
       <a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/repos/1-original">Browse the files</a></div>

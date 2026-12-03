@@ -23,7 +23,7 @@ A controlled test of where coding-agent instructions belong, run on my open-sour
 | [`METHOD.md`](METHOD.md) · [`RESULTS.md`](RESULTS.md) | how it was run, and every result table |
 | [`data/`](data/) | per-run tokens, estimated costs, scores and rule breaks (CSV) |
 | [`tasks/`](tasks/) | exact prompts and answer keys |
-| [`repos/`](repos/) | three frozen research copies of ResCycler: original, improved docs, AGENTS.md |
+| [`repos/`](repos/) | frozen research copies of ResCycler: the three tested versions, plus the project after the study |
 | [`conditions/`](conditions/) | the versions of ResCycler: changed files and diffs against commit `821d8e3` |
 | [`scripts/reproduce.sh`](scripts/reproduce.sh) | rebuilds every version side by side, ready to give to your own agent |
 | [`images/`](images/) | the figures used in the report |

@@ -31,4 +31,4 @@ To build all versions side by side, run [`../scripts/reproduce.sh`](../scripts/r
 
 ## What ResCycler looks like today
 
-After the study, ResCycler adopted the split the results pointed to: the release steps went into the normal docs ([PR #2](https://github.com/yurykoretskiy/rescycler/pull/2), commit [`73d8634`](https://github.com/yurykoretskiy/rescycler/commit/73d8634)) and the root `AGENTS.md` holds only the behaviour rule (commit [`da807ee`](https://github.com/yurykoretskiy/rescycler/commit/da807ee)).
+After the study, ResCycler adopted the split the results pointed to: the release steps went into the normal docs ([PR #2](https://github.com/yurykoretskiy/rescycler/pull/2), commit [`73d8634`](https://github.com/yurykoretskiy/rescycler/commit/73d8634)) and the root `AGENTS.md` holds only the behaviour rule (commit [`da807ee`](https://github.com/yurykoretskiy/rescycler/commit/da807ee)). Frozen copy: [`../repos/4-after-study/`](../repos/4-after-study/).
