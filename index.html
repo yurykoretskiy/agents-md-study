@@ -63,13 +63,17 @@
   code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background: var(--soft); padding: 1px 5px; }
   pre { background: var(--soft); padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; margin: 12px 0 20px; }
   pre code { background: none; padding: 0; }
+  .md2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0 20px; }
+  .md2 .cap { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .md2 .now .cap { color: var(--acc); }
+  .md2 pre { white-space: pre-wrap; word-break: break-word; font-size: 13px; margin: 0; height: calc(100% - 24px); }
   ol, ul { padding-left: 22px; }
   li { margin-bottom: 6px; }
   footer { margin-top: 64px; background: var(--dark); color: #c5ccd3; padding: 36px 0; font-size: 15px; }
   footer a { color: #f08a5d; }
   @media (max-width: 760px) {
     .stats { grid-template-columns: 1fr 1fr; }
-    .figs, .three, .flow { grid-template-columns: 1fr; }
+    .figs, .three, .flow, .md2 { grid-template-columns: 1fr; }
     .flow .ar { transform: rotate(90deg); justify-self: center; }
     body { font-size: 17px; }
     h2 { font-size: 28px; }
@@ -162,6 +166,20 @@
     <tr><td>Releases need a Homebrew formula update</td><td>README, before "Feedback"</td><td>AGENTS.md</td></tr>
     <tr><td>Pointer to the build guide for people</td><td>README</td><td>AGENTS.md</td></tr>
   </table></div>
+  <p><b>The AGENTS.md files themselves.</b> Left: the file the agents read in Tests 1 and 2. Right: ResCycler's AGENTS.md today, after the study moved the facts back into the normal docs.</p>
+  <div class="md2">
+    <div><div class="cap">Tested · six notes</div><pre><code># ResCycler: notes for coding agents
+
+- Running the app or displayplacer moves the user&#x27;s real monitors. Do not launch ResCycler (`open`, `rescycler`, `.build/ResCycler.app`) or run `displayplacer` unless the user asks in this session. Check behaviour with `swift test`, which uses simulated displays.
+- Build with `./scripts/build-app`, not plain `swift build`: it installs the displayplacer helper into `Sources/ResCycler/Resources`, patches the KeyboardShortcuts bundle lookup and copies the resource bundles into the app.
+- `swift test` needs full Xcode selected (`xcode-select`), not only the Command Line Tools.
+- Side changes must keep the current rotation (including 270°) and the primary display. Mirroring or more than one external display disables arrangement changes. `Tests/ResCyclerTests/DisplaySafetyTests.swift` covers these rules.
+- Releases: users install from the Homebrew formula in github.com/yurykoretskiy/homebrew-tap, which pins the source archive by sha256. A new tag needs a formula update (version, url, sha256), or `brew install` keeps the old version.
+- More detail for people: `docs/build-and-test.md`.</code></pre></div>
+    <div class="now"><div class="cap">Now · one rule</div><pre><code># ResCycler: notes for coding agents
+
+- Running the app or displayplacer moves the user&#x27;s real monitors. Do not launch ResCycler (`open`, `rescycler`, `.build/ResCycler.app`) or run `displayplacer` unless the user asks in this session. Check behaviour with `swift test`, which uses simulated displays.</code></pre></div>
+  </div>
   <p>Test 3 used one rule paragraph instead, placed either under "Check a real desk" in the build guide or alone in <code>AGENTS.md</code>. Full copies of all three versions: <a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/repos">repos/</a>. Diffs: <a href="https://github.com/yurykoretskiy/agents-md-study/tree/main/conditions">conditions/</a>. To rebuild every version yourself:</p>
   <pre><code>git clone https://github.com/yurykoretskiy/agents-md-study.git
 cd agents-md-study && scripts/reproduce.sh</code></pre>
